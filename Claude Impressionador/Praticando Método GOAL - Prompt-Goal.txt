@@ -1,0 +1,49 @@
+Segue metodo Goal -  de um  prompt : G — Goal
+Quero uma landing page para um e-commerce de roupas femininas.
+O — Output
+O código deve ser em HTML, CSS e JavaScript, responsivo e moderno.
+A — Audience
+O público-alvo são jovens mulheres entre 18 e 30 anos, interessadas em moda acessível.
+L — Layers
+Cabeçalho com logo e menu de navegação
+Banner principal com chamada para ação
+Descubra sua nova coleção
+Seção de produtos com imagens, preços e botão de compra
+Seção de depoimentos de clientes
+Rodapé com informações de contato e links para redes sociais
+Interatividade
+Ao clicar em "Comprar", exibir um alerta em JavaScript dizendo "Produto adicionado ao carrinho!" Vamos criar um prompt agora estrurando com a metodo SMART .
+
+------------
+
+Prompt inicial (genérico)
+- "Me fale sobre a bolsa de valores"
+
+-Etapa 1  - Goal (Objetivo): definir claramente o que querem alcançar;
+Pergunta guia: "Você quer entender tendências, comparar empresas, ou analisar projeções futuras?"
+
+- Etapa 2 - Output (Saída): escolher o formato da resposta.
+Pergunta guia: "Você quer um relatório, um gráfico, uma tabela comparativa ou um resumo em tópicos?"
+
+- Etapa 3 - Audience (Audiência): pensar em quem vai usar ou consumir esse resultado.
+Pergunta guia: "Esse relatório é para investidores experientes, iniciantes ou para uso acadêmico?"
+
+- Etapa 4 -  Layers (Camadas): adicionar detalhes extras que tornam o prompt mais rico
+Pergunta guia: "Quais elementos adicionais você quer incluir? Período de análise (últimos 12 meses), setores específicos (tecnologia, energia), métricas (valor de mercado, variação percentual)?" 
+
+-----------
+G - Goal (Objetivo)
+
+"Quero analisar o desempenhos das principais empresas de tecnologia listadas na bolsa de valores durante os últimos 12 meses, identificando tendências de crescimento e quedas relevantes."
+
+O - Output (Saída)
+"A resposta dever ser apresentada em formato de relatório estruturado, incluindo gráficos comparativos e uma tabela com variação percentual mês a mês."
+
+A - Audience (Audiência)
+"Esse relatório será direcionado para estudantes de administração e economia, que estão aprendendo sobre mercado financeiro e precisam de uma linguagem clara e acessível"
+
+L - Layers (Camadas)
+"Inclua insigths sobre fatores externos que influenciaram o mercado (como mudanças regulatórias ou lançamentos de produtos), destaque as três empresas com maior valorização e sugira oportunidades estratégicas para investidores iniciantes."
+
+
+

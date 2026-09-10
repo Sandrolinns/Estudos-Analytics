@@ -1,0 +1,25 @@
+[TRANSCRIÇÃO DE ÁUDIO - ENTREVISTA DE DESLIGAMENTO]
+Entrevistado: Rafael Souza
+Cargo: Desenvolvedor Backend Sênior
+Data: 10/07/2026
+Duração: 18min
+
+RH: Rafael, obrigado por topar essa conversa. Pode me contar um pouco o que motivou sua saída?
+
+RAFAEL: Olha, é... principalmente questão de carga de trabalho mesmo. Nos últimos seis meses eu peguei praticamente três projetos ao mesmo tempo, sem reforço no time. Eu conversei com meu gestor várias vezes sobre isso, mas nunca teve uma solução concreta.
+
+RH: Entendi. E em relação ao ambiente de trabalho, como você avalia?
+
+RAFAEL: O time é bom, os colegas eu não tenho reclamação nenhuma. O problema foi mais estrutural, sabe? Falta de gente, prazo apertado toda hora. Cheguei a trabalhar fim de semana umas quatro vezes esse ano.
+
+RH: Você recebeu proposta de outra empresa?
+
+RAFAEL: Recebi, sim. Fui abordado por um recrutador no LinkedIn e o pacote era melhor, mas confesso que se tivesse resolvido a questão da equipe eu teria considerado ficar.
+
+RH: Alguma sugestão pra empresa?
+
+RAFAEL: Contratar mais gente pro time de backend. Sério, isso é o principal. E talvez rever a política de home office, porque isso pesou também.
+
+RH: Perfeito, Rafael. Muito obrigado pelo tempo e pela sinceridade.
+
+[FIM DA TRANSCRIÇÃO]

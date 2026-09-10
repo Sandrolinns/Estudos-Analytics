@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Read(//home/cliente/nltk_data/**)",
+      "Bash(chmod 700 /home/cliente/nltk_data)"
+    ]
+  }
+}
