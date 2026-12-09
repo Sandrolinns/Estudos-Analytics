@@ -1,0 +1,19 @@
+PYTHON PARA AUTOMATIZAR SEU TRABALHO — Loja do Estudante — Edição em português do Brasil
+
+Conteúdo:
+  python-para-automatizar-seu-trabalho.pdf              O caderno (20 projetos).
+  python-para-automatizar-seu-trabalho-compatible.pdf   O mesmo caderno para leitores de celular que não abrem o original.
+  codigo/                                    Os 20 scripts (01-renomear.py … 20-fechamento-do-mes.py), config.json
+                                             e a pasta desafios/ com as 20 soluções (para rodar uma, copie-a para codigo/).
+  exemplo/                                   67 arquivos para praticar: planilhas de vendas, notas fiscais em PDF,
+                                             listas de preços, contratos, modelo de carta no Word e uma pasta bagunçada.
+
+Como começar: copie codigo/ e exemplo/ para uma mesma pasta (os scripts procuram exemplo/ ao lado),
+abra o caderno no projeto 1 e instale o que cada projeto pede com pip. Se você está começando do zero,
+leia primeiro a «Revisão expressa de Python».
+
+Para os scripts funcionarem com os SEUS arquivos, veja a seção «Adapte ao seu caso» de cada projeto.
+Os projetos de e-mail (15, 16, 20) começam em modo teste: não mandam nada até você ativar.
+
+Licença: uso pessoal e uso em sala de aula permitidos. Proibida a revenda e a redistribuição.
+tiendadelestudiante.com

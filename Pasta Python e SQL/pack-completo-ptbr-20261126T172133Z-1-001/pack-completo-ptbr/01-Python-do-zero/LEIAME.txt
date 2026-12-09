@@ -1,0 +1,13 @@
+PYTHON DO ZERO — Loja do Estudante — Edição em português do Brasil
+
+Conteúdo:
+  python-do-zero.pdf              O guia (PDF A4).
+  python-do-zero-compatible.pdf   O mesmo guia para leitores de celular que não abrem o original.
+  BONO-codigo-fonte/              Os exemplos, as soluções dos exercícios e o projeto
+                                  «Meus Gastos» em 39 arquivos .py (leia o LEIAME.txt da pasta).
+
+Como começar: abra o guia no capítulo 1 e instale o Thonny pelo site thonny.org.
+Em 10 minutos você vai estar executando seu primeiro programa.
+
+Licença: uso pessoal e em sala de aula permitido. Proibida a revenda e a redistribuição.
+tiendadelestudiante.com

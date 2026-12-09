@@ -1,0 +1,16 @@
+CADERNO DE PRÁTICA DE SQL — Loja do Estudante — Edição em português do Brasil
+
+Conteúdo:
+  sql-caderno-de-pratica.pdf               O caderno (93 páginas A4).
+  sql-caderno-de-pratica-compatible.pdf    A mesma versão, para leitores de PDF de celular que não abrem a original.
+  cerradotech.sql                          Script que cria e carrega o banco CerradoTech (SQLite).
+  cerradotech.db                           O banco pronto para abrir.
+  BONUS-solucoes/                          As 50 soluções num único arquivo .sql, prontas para executar.
+
+Como começar (5 minutos, sem instalar nada):
+  1. Entre em https://sqlite.org/fiddle ou em https://sqliteonline.com
+  2. Carregue o cerradotech.sql (ou abra o cerradotech.db).
+  3. Execute:  SELECT COUNT(*) FROM pedidos;   Tem que dar 40.
+
+Licença: uso pessoal e uso em sala de aula permitidos. Proibida a revenda e a redistribuição.
+tiendadelestudiante.com

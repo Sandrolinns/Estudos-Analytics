@@ -1,0 +1,27 @@
+COMO USAR: abra uma conversa COMUM (fora de qualquer Projeto) para as demos de Memória.
+Após cada demo de salvar: vá em Configurações > Memória para mostrar o que foi guardado.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+=== DEMO 1 — SALVAR MEMÓRIA (conversa comum nova) ===
+
+Quero que você guarde algumas informações sobre mim para usar em todas as conversas futuras:
+
+1. Meu nome é [SEU NOME] e trabalho como [SEU CARGO] na [SUA EMPRESA]
+2. Minha área de atuação é [SUA ÁREA]
+3. Prefiro respostas diretas e objetivas — sem introduções longas
+4. Quando pedir análises, quero sempre: resultado, interpretação e recomendação
+5. Meu público-alvo principal são [SEU PÚBLICO]
+
+Confirme o que você guardou.
+
+=== DEMO 2 — TESTAR MEMÓRIA (conversa completamente nova) ===
+
+Oi! Pode se apresentar e me dizer o que você sabe sobre mim e como prefiro que você responda?
+
+=== DEMO 3 — PEDIR MEMÓRIA ESPECÍFICA (mesma conversa da Demo 2) ===
+
+Também lembre que: toda vez que eu pedir para criar um e-mail, você deve sempre me perguntar primeiro quem é o destinatário e qual é o objetivo antes de escrever.
+
+=== DEMO 4 — TESTAR MEMÓRIA ESPECÍFICA (nova conversa) ===
+
+Preciso de um e-mail para um cliente.

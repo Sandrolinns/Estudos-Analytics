@@ -1,0 +1,13 @@
+BÔNUS — SOLUÇÕES DO CADERNO DE SQL NUM ÚNICO ARQUIVO — Edição em português do Brasil
+Loja do Estudante · tiendadelestudiante.com
+
+solucoes-caderno-sql.sql tem as 50 soluções do caderno, em ordem e comentadas.
+
+Como usar:
+1. Resolva cada exercício primeiro com a sua própria consulta.
+2. Abra o cerradotech.sql (ou o cerradotech.db) no sqlite.org/fiddle, no sqliteonline.com ou no DB Browser.
+3. Copie a solução do exercício e compare o resultado com o seu.
+
+Os exercícios 40 a 45 alteram o banco: execute-os numa cópia ou recarregue o cerradotech.sql quando terminar.
+
+Uso pessoal e em sala de aula. Proibida a revenda e a redistribuição.

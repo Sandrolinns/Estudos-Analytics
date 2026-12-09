@@ -1,0 +1,16 @@
+﻿produto_id;produto;fornecedor;preco_novo;vigencia
+1;"Notebook Lenovo IdeaPad 3 15"" Ryzen 5";Distribuidora Mantiqueira;4.828,95;01/11/2025
+2;Notebook HP 15 Intel Core i5;Distribuidora Mantiqueira;5.563,95;01/11/2025
+3;Notebook ASUS Vivobook 14 Core i3;Distribuidora Mantiqueira;3.778,95;01/11/2025
+7;"Monitor Samsung 24"" FHD";Telas do Sul;1.240,92;03/11/2025
+8;"Monitor LG 27"" IPS QHD";Telas do Sul;2.266,92;03/11/2025
+10;Teclado Logitech K120;Periféricos Curitiba;112,27;10/11/2025
+11;Mouse Logitech M170;Periféricos Curitiba;91,67;10/11/2025
+12;Teclado mecânico Redragon Kumara;Periféricos Curitiba;307,97;10/11/2025
+13;Mouse gamer Logitech G203;Periféricos Curitiba;189,00;10/11/2025
+15;SSD Kingston NV2 1 TB;Atacadista Gaúcha;397,95;15/11/2025
+16;HD externo Seagate 2 TB;Atacadista Gaúcha;565,95;15/11/2025
+17;Pen drive SanDisk 64 GB;Atacadista Gaúcha;56,70;15/11/2025
+18;Memória RAM Kingston Fury 16 GB DDR4;Atacadista Gaúcha;282,45;15/11/2025
+23;Fone de ouvido JBL Tune 510BT;Áudio Nordeste;293,55;20/11/2025
+26;Webcam Logitech C270;Periféricos Curitiba;179,00;10/11/2025

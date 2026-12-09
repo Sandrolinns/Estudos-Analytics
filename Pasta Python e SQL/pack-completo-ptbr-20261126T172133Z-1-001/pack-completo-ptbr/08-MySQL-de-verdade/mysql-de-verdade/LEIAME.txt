@@ -1,0 +1,24 @@
+MYSQL DE VERDADE — GUIA PRÁTICO — Loja do Estudante — Edição em português do Brasil
+
+Conteúdo:
+  mysql-de-verdade.pdf              O guia completo: instalação, Workbench, procedimentos,
+                                    gatilhos, usuários, EXPLAIN, backup, Python e os 10 erros
+                                    mais comuns. 22 exercícios com solução.
+  mysql-de-verdade-compatible.pdf   Versão para visualizadores de celular que não abrem a original.
+  cerradotech-mysql.sql             O banco de prática CerradoTech, pronto para o MySQL.
+  procedimentos-e-gatilhos.sql      Os procedimentos, a função e os gatilhos (triggers) dos
+                                    capítulos 4 e 5, prontos para executar.
+  solucoes.sql                      As soluções dos exercícios 1 a 20, em ordem.
+  dados/precos-fornecedores.csv     O CSV de prática do capítulo 8.
+  python/                           Os scripts do capítulo 9 e dos exercícios 21 e 22.
+
+Como começar:
+  1. Instale o MySQL 9.7 e o Workbench seguindo o capítulo 1 (se você já tem o MySQL 8.4 ou 8.0,
+     também serve; se usa o XAMPP, veja antes o apêndice A).
+  2. No Workbench: File > Open SQL Script > cerradotech-mysql.sql e execute tudo com o raio.
+  3. Siga o guia em ordem, com o seu MySQL aberto. As soluções estão no fim de cada capítulo.
+
+Tudo o que o guia mostra foi executado no MySQL 9.7.2.
+
+Licença: uso pessoal e uso em sala de aula permitidos. Proibida a revenda e a redistribuição.
+tiendadelestudiante.com

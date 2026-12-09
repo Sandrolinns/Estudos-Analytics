@@ -1,0 +1,52 @@
+COMO USAR: use o contraste sem/com controle para cada demo. Mostre as diferenças lado a lado.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+=== DEMO 1 — SEM controle de formato (conversa nova) ===
+
+Quais são os benefícios do Plano Pro Anual da NovaTech Soluções comparado ao Pro Mensal?
+O Plano Pro Anual custa R$890/ano e o Pro Mensal R$89/mês.
+
+=== DEMO 1 — COM controle de formato (conversa nova) ===
+
+Quais são os benefícios do Plano Pro Anual da NovaTech Soluções comparado ao Pro Mensal?
+O Plano Pro Anual custa R$890/ano e o Pro Mensal R$89/mês.
+
+REGRAS ESTRITAS:
+- Exatamente 3 benefícios. Não mais, não menos.
+- Cada benefício: 1 frase de no máximo 15 palavras.
+- PROIBIDO: introdução, conclusão, bullet points com traço (—).
+- Use numeração simples: 1. 2. 3.
+- Comece diretamente com "1."
+
+=== DEMO 2 — Proibições (MESMA conversa da Demo 1 com controle) ===
+
+Agora escreva um e-mail de boas-vindas para um novo cliente que assinou o Plano Pro Anual.
+
+PROIBIDO:
+- Começar com "Prezado", "Olá", "Espero que", "É com prazer"
+- Usar "solução", "jornada", "ecossistema", "parceria" ou qualquer jargão corporativo
+- Mais de 80 palavras
+- Parágrafo de despedida genérico
+
+OBRIGATÓRIO:
+- Primeira linha: o que o cliente desbloqueou agora
+- Segunda parte: o que fazer nos próximos 5 minutos
+- Fechar com: uma pergunta direta sobre a primeira necessidade dele
+
+=== DEMO 3 — Formato completamente customizado (conversa nova) ===
+
+Analise os resultados de vendas de julho da NovaTech Soluções usando exatamente este formato:
+
+RESULTADO: [uma frase com o número principal e comparação com a meta]
+DESTAQUE POSITIVO: [um ponto que funcionou bem — máximo 20 palavras]
+PONTO DE ATENCAO: [um problema que precisa de ação — máximo 20 palavras]
+ACAO IMEDIATA: [o que fazer até sexta-feira — uma ação específica com responsável]
+
+PROIBIDO: qualquer texto fora dessas 4 seções.
+
+Dados de julho:
+Total de vendas: R$54.912 (meta: R$50.000)
+Ticket médio: R$890 (meta: R$920 — queda de 3,3%)
+Bruno Costa: melhor vendedor com R$12.600
+Diego Alves: pior resultado com R$1.869 (23% da meta)
+Plano Starter: crescimento de 25% em unidades — puxando ticket médio para baixo

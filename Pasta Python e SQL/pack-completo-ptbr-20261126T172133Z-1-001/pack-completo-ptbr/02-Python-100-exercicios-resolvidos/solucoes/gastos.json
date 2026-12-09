@@ -1,0 +1,26 @@
+[
+  {
+    "data": "2026-09-03",
+    "categoria": "comida",
+    "valor": 412.3,
+    "descricao": "Supermercado Extra"
+  },
+  {
+    "data": "2026-09-05",
+    "categoria": "saúde",
+    "valor": 89.9,
+    "descricao": "Drogasil"
+  },
+  {
+    "data": "2026-09-09",
+    "categoria": "outros",
+    "valor": 250.0,
+    "descricao": "Posto shell"
+  },
+  {
+    "data": "2026-09-15",
+    "categoria": "outros",
+    "valor": 44.9,
+    "descricao": "Netflix.com"
+  }
+]

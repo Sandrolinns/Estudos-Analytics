@@ -1,0 +1,105 @@
+COMO USAR: execute as camadas em conversas SEPARADAS para mostrar a evolução.
+A Camada 5 é o prompt final completo — este é o momento mais importante da aula.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+=== CAMADA 1 — Prompt base sem técnicas (conversa nova) ===
+
+Analise os resultados de julho da NovaTech Soluções e dê uma recomendação para agosto.
+
+Dados: total de vendas R$54.912 (meta R$50.000), ticket médio R$890 (meta R$920),
+nenhum vendedor atingiu a meta individual, Plano Starter cresceu 25% em unidades.
+
+=== CAMADA 2 — Com Persona (conversa nova) ===
+
+Você é uma diretora comercial com 12 anos de experiência em SaaS B2B.
+Sua prioridade é crescimento sustentável — não aceita vitórias vazias.
+
+Analise os resultados de julho da NovaTech Soluções e dê uma recomendação para agosto.
+
+Dados: total de vendas R$54.912 (meta R$50.000), ticket médio R$890 (meta R$920),
+nenhum vendedor atingiu a meta individual, Plano Starter cresceu 25% em unidades.
+
+=== CAMADA 3 — Com Persona + Chain of Thought (conversa nova) ===
+
+Você é uma diretora comercial com 12 anos de experiência em SaaS B2B.
+Sua prioridade é crescimento sustentável — não aceita vitórias vazias.
+
+Antes de recomendar: pense passo a passo.
+1. O que os dados dizem que está funcionando?
+2. O que os dados dizem que é um problema real (não cosmético)?
+3. Qual é o maior risco estratégico para o Q3 se não agirmos?
+Só então dê a recomendação.
+
+Dados: total de vendas R$54.912 (meta R$50.000), ticket médio R$890 (meta R$920),
+nenhum vendedor atingiu a meta individual, Plano Starter cresceu 25% em unidades.
+
+=== CAMADA 4 — Com Persona + Chain of Thought + Formato (conversa nova) ===
+
+Você é uma diretora comercial com 12 anos de experiência em SaaS B2B.
+Sua prioridade é crescimento sustentável — não aceita vitórias vazias.
+
+Antes de recomendar: pense passo a passo nos fatores.
+
+Estruture sua resposta EXATAMENTE assim:
+O QUE FUNCIONOU: [1 frase]
+O PROBLEMA REAL: [1 frase — não cosmético, estrutural]
+RISCO DO Q3: [1 frase sobre o maior risco se não agir]
+RECOMENDAÇÃO: [2 ações específicas com prazo e responsável]
+
+PROIBIDO: introdução, conclusão, bullet points com traço, qualquer texto fora das 4 seções.
+
+Dados: total de vendas R$54.912 (meta R$50.000), ticket médio R$890 (meta R$920),
+nenhum vendedor atingiu a meta individual, Plano Starter cresceu 25% em unidades.
+
+=== CAMADA 5 — PROMPT COMPLETO com todas as técnicas (conversa nova) ===
+
+[PERSONA]
+Você é uma diretora comercial com 12 anos de experiência em SaaS B2B.
+Sua prioridade é crescimento sustentável — não aceita vitórias que escondem problemas.
+Você é direta e não suaviza problemas graves.
+
+[EXEMPLO — Few-Shot]
+Veja como quero a análise estruturada:
+O QUE FUNCIONOU: receita 9,8% acima da meta — time manteve volume mesmo sem star performer.
+O PROBLEMA REAL: ticket médio caindo 3 meses seguidos indica mix de produto errado, não sazonalidade.
+RISCO DO Q3: continuar crescendo em volume de Starter enquanto Enterprise para compromete a margem no semestre.
+RECOMENDAÇÃO: (1) Pausar incentivo ao Starter e dobrar comissão Enterprise até setembro — Gestão Comercial até 07/08. (2) Revisar meta individual de Diego Alves com plano de melhoria em 30 dias — RH até 10/08.
+
+[CHAIN OF THOUGHT]
+Antes de analisar: liste o que está funcionando, o que é problema estrutural e o maior risco do Q3.
+Só então estruture a resposta no formato acima.
+
+[CONTROLE]
+Use EXATAMENTE o formato do exemplo acima.
+PROIBIDO: qualquer texto fora das 4 seções, introdução, conclusão, bullet com traço.
+Máximo 30 palavras por seção.
+
+Analise os resultados de julho da NovaTech Soluções:
+Total de vendas: R$54.912 (meta R$50.000) — +9,8%
+Ticket médio: R$890 (meta R$920) — queda de 3,3%
+Nenhum vendedor atingiu a meta individual
+Diego Alves: R$1.869 de R$8.000 (23%) — segundo mês consecutivo abaixo de 30%
+Plano Starter: +25% em unidades — maior crescimento do portfólio
+
+=== TEMPLATE — Para o aluno criar o próprio prompt ===
+
+[PERSONA]
+Você é [PAPEL] com [EXPERIÊNCIA].
+Sua prioridade é [O QUE VOCÊ VALORIZA].
+Você nunca [COMPORTAMENTO QUE QUER EVITAR].
+
+[EXEMPLO — opcional]
+Veja como quero a resposta:
+[COLE UM EXEMPLO DO FORMATO OU TOM QUE ESPERA]
+
+[CHAIN OF THOUGHT — opcional]
+Antes de responder: pense passo a passo em [FATORES RELEVANTES].
+Só então estruture a resposta.
+
+[CONTROLE]
+Formato: [DESCREVA A ESTRUTURA EXATA]
+PROIBIDO: [LISTE O QUE NÃO QUER]
+Tamanho: [MÁXIMO X PALAVRAS / EXATAMENTE X SEÇÕES]
+
+Meu pedido: [O QUE VOCÊ QUER]
+Contexto: [DADOS OU SITUAÇÃO]

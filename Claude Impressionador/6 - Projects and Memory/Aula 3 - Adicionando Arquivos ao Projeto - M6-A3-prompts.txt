@@ -1,0 +1,22 @@
+COMO USAR: adicione os dois PDFs ao Projeto "Assistente NovaTech" antes de gravar.
+Arquivos necessários: NovaTech-Relatorio-Julho2025.pdf e NovaTech-Relatorio-Junho2025.pdf
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+=== DEMO 1 — nova conversa dentro do Projeto (PDFs já adicionados) ===
+
+Com base nos relatórios que estão neste Projeto, responda:
+1. Qual foi a receita total de julho de 2025?
+2. Quem foi o vendedor com melhor desempenho em julho?
+3. Qual indicador ficou abaixo da meta em julho e qual era a meta?
+
+=== DEMO 2 — mesma conversa (comparação entre os dois relatórios) ===
+
+Compare o desempenho de junho e julho de 2025:
+1. Em qual mês a receita foi maior? Qual foi a diferença em reais e em percentual?
+2. O ticket médio melhorou ou piorou? O que isso pode indicar?
+3. Qual vendedor teve desempenho mais consistente nos dois meses?
+
+=== DEMO 3 — mesma conversa (pergunta estratégica) ===
+
+Com base nos dois meses de dados, se você fosse a diretora comercial da NovaTech,
+qual seria a sua principal prioridade para agosto e por quê?

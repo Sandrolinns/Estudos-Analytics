@@ -1,0 +1,190 @@
+<title>Vendas Mensais 2024</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: coluna única centrada; título, três totais em linha, gráfico de barras em painel único. */
+  :root {
+    --bg: #F3F6FA;
+    --surface: #FFFFFF;
+    --fg: #14202E;
+    --muted: #5B6B7D;
+    --grid: #E1E7EE;
+    --line: #CFD8E3;
+    --bar: #2E6DA4;
+    --cursor: rgba(46, 109, 164, 0.10);
+    --good: #1B7F4B;
+    --bad: #B3402F;
+    --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1720;
+      --surface: #16212D;
+      --fg: #E6EDF5;
+      --muted: #92A2B4;
+      --grid: #243242;
+      --line: #2C3C4E;
+      --cursor: rgba(94, 160, 214, 0.14);
+      --good: #58C08A;
+      --bad: #EE8A78;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1720;
+    --surface: #16212D;
+    --fg: #E6EDF5;
+    --muted: #92A2B4;
+    --grid: #243242;
+    --line: #2C3C4E;
+    --cursor: rgba(94, 160, 214, 0.14);
+    --good: #58C08A;
+    --bad: #EE8A78;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    padding-block: 32px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .head { display: flex; flex-direction: column; gap: 4px; }
+  h1 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .sub { margin: 0; color: var(--muted); }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px 32px; margin: 0; padding: 0; }
+  .stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .stat dt { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .stat dd { margin: 0; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat small { font-size: 13px; font-weight: 400; color: var(--muted); }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px 12px 12px 4px; min-width: 0; }
+  .chart { width: 100%; height: 380px; }
+
+  .foot { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* Recharts: cores via tokens para funcionar nos dois temas */
+  .recharts-cartesian-axis-tick-value { fill: var(--muted); font-family: var(--font); font-size: 12px; }
+  .recharts-cartesian-grid line { stroke: var(--grid); }
+  .recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--line); }
+  .recharts-tooltip-cursor { fill: var(--cursor) !important; }
+  .recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
+
+  .tip { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; box-shadow: 0 4px 14px rgba(15, 23, 32, 0.14); font-family: var(--font); min-width: 150px; }
+  .tip-m { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .tip-v { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tip-d { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tip-d.up { color: var(--good); }
+  .tip-d.down { color: var(--bad); }
+
+  @media (max-width: 520px) {
+    h1 { font-size: 24px; }
+    .chart { height: 320px; }
+  }
+</style>
+
+<main class="wrap">
+  <div id="root"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-is@18.3.1/umd/react-is.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js"></script>
+<script>
+(function () {
+  var h = React.createElement;
+  var R = Recharts;
+
+  var COR = '#2E6DA4';
+
+  var DATA = [
+    { m: 'Jan', nome: 'Janeiro',   v: 45000 },
+    { m: 'Fev', nome: 'Fevereiro', v: 52000 },
+    { m: 'Mar', nome: 'Março',     v: 48000 },
+    { m: 'Abr', nome: 'Abril',     v: 61000 },
+    { m: 'Mai', nome: 'Maio',      v: 58000 },
+    { m: 'Jun', nome: 'Junho',     v: 72000 },
+    { m: 'Jul', nome: 'Julho',     v: 69000 },
+    { m: 'Ago', nome: 'Agosto',    v: 83000 },
+    { m: 'Set', nome: 'Setembro',  v: 77000 },
+    { m: 'Out', nome: 'Outubro',   v: 91000 },
+    { m: 'Nov', nome: 'Novembro',  v: 115000 },
+    { m: 'Dez', nome: 'Dezembro',  v: 98000 }
+  ];
+
+  var TICKS = [0, 20000, 40000, 60000, 80000, 100000, 120000];
+
+  function brl(n) {
+    return 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  }
+  function eixoY(n) {
+    return 'R$' + (n / 1000) + 'k';
+  }
+
+  var total = DATA.reduce(function (s, d) { return s + d.v; }, 0);
+  var media = total / DATA.length;
+  var melhor = DATA.reduce(function (a, b) { return b.v > a.v ? b : a; });
+
+  function Tip(props) {
+    if (!props.active || !props.payload || !props.payload.length) return null;
+    var d = props.payload[0].payload;
+    var i = DATA.indexOf(d);
+    var delta = null;
+    if (i > 0) delta = (d.v - DATA[i - 1].v) / DATA[i - 1].v * 100;
+    return h('div', { className: 'tip' },
+      h('div', { className: 'tip-m' }, d.nome),
+      h('div', { className: 'tip-v' }, brl(d.v)),
+      delta === null ? null : h('div', { className: 'tip-d ' + (delta >= 0 ? 'up' : 'down') },
+        (delta >= 0 ? '+' : '−') + Math.abs(delta).toFixed(1).replace('.', ',') + '% vs. ' + DATA[i - 1].nome.toLowerCase())
+    );
+  }
+
+  function Stat(props) {
+    return h('div', { className: 'stat' },
+      h('dt', null, props.label),
+      h('dd', null, props.value),
+      props.note ? h('small', null, props.note) : null
+    );
+  }
+
+  function Grafico() {
+    return h('div', { className: 'chart', role: 'img', 'aria-label': 'Gráfico de barras com as vendas mensais de 2024, de janeiro a dezembro' },
+      h(R.ResponsiveContainer, { width: '100%', height: '100%' },
+        h(R.BarChart, { data: DATA, margin: { top: 8, right: 12, left: 0, bottom: 0 } },
+          h(R.CartesianGrid, { vertical: false, strokeDasharray: '3 3' }),
+          h(R.XAxis, { dataKey: 'm', tickLine: false, tickMargin: 8 }),
+          h(R.YAxis, { tickFormatter: eixoY, ticks: TICKS, domain: [0, 120000], axisLine: false, tickLine: false, width: 56 }),
+          h(R.Tooltip, { content: h(Tip), cursor: true }),
+          h(R.Bar, { dataKey: 'v', fill: COR, radius: [4, 4, 0, 0], maxBarSize: 44, isAnimationActive: false })
+        )
+      )
+    );
+  }
+
+  function App() {
+    return h(React.Fragment, null,
+      h('header', { className: 'head' },
+        h('h1', null, 'Vendas Mensais 2024'),
+        h('p', { className: 'sub' }, 'Janeiro a dezembro de 2024, em reais')
+      ),
+      h('dl', { className: 'stats' },
+        h(Stat, { label: 'Total no ano', value: brl(total) }),
+        h(Stat, { label: 'Média mensal', value: brl(media) }),
+        h(Stat, { label: 'Melhor mês', value: melhor.nome, note: brl(melhor.v) })
+      ),
+      h('section', { className: 'panel' }, h(Grafico)),
+      h('p', { className: 'foot' }, 'Fonte: valores mensais informados na solicitação. Total, média e variações são calculados a partir deles.')
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+})();
+</script>

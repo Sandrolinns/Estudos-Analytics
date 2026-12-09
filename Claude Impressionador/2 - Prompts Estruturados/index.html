@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[NOME DA MARCA] | Moda Feminina</title>
+  <style>
+    :root {
+      --rose: #d6647e;
+      --rose-dark: #b44a63;
+      --blush: #fbe9ee;
+      --offwhite: #fffaf8;
+      --text: #3a2a2f;
+      --muted: #7a6a6f;
+      --placeholder: #e4dcde;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: var(--text);
+      background: var(--offwhite);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin-inline: auto; }
+    section { padding: 4rem 0; }
+    h2 { text-align: center; font-size: 1.8rem; margin-bottom: 2rem; }
+
+    /* Cabeçalho */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: .9rem 0; }
+    .logo { font-size: 1.4rem; font-weight: 700; color: var(--rose); letter-spacing: .5px; }
+    .menu { display: flex; gap: 1.5rem; list-style: none; }
+    .menu a { font-weight: 500; padding: .3rem 0; }
+    .menu a:hover { color: var(--rose); }
+    .menu-toggle {
+      display: none; background: none; border: 0; font-size: 1.8rem;
+      cursor: pointer; color: var(--text);
+    }
+
+    /* Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--blush), #f6c9d4);
+      text-align: center; padding: 6rem 0;
+    }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 1rem; }
+    .hero p { color: var(--muted); max-width: 520px; margin: 0 auto 2rem; }
+    .btn {
+      display: inline-block; background: var(--rose); color: #fff;
+      border: 0; border-radius: 999px; padding: .8rem 1.8rem;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .btn:hover { background: var(--rose-dark); transform: translateY(-2px); }
+    .btn:focus-visible, .menu a:focus-visible, .menu-toggle:focus-visible {
+      outline: 3px solid var(--rose-dark); outline-offset: 3px;
+    }
+
+    /* Produtos */
+    .grid {
+      display: grid; gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,.07); text-align: center;
+      transition: transform .2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .img-placeholder {
+      height: 260px; background: var(--placeholder);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .9rem;
+    }
+    .card-body { padding: 1.2rem; }
+    .card-body h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+    .price { color: var(--rose-dark); font-weight: 700; margin-bottom: 1rem; }
+
+    /* Depoimentos */
+    .testimonials { background: var(--blush); }
+    .quote {
+      background: #fff; border-radius: 14px; padding: 1.5rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,.05);
+    }
+    .quote p { font-style: italic; margin-bottom: 1rem; }
+    .quote strong { color: var(--rose-dark); }
+
+    /* Rodapé */
+    footer { background: var(--text); color: #fff; padding: 2.5rem 0; text-align: center; }
+    footer p { margin-bottom: .4rem; }
+    .social { display: flex; gap: 1.2rem; justify-content: center; margin-top: 1rem; }
+    .social a { text-decoration: underline; }
+    .social a:hover { color: var(--blush); }
+
+    /* Responsivo */
+    @media (max-width: 700px) {
+      .menu-toggle { display: block; }
+      .menu {
+        display: none; flex-direction: column; gap: 0;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: #fff; box-shadow: 0 6px 10px rgba(0,0,0,.08);
+      }
+      .menu.open { display: flex; }
+      .menu a { display: block; padding: .9rem 4%; }
+      .hero { padding: 4rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="logo">[NOME DA MARCA]</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+      <ul class="menu" id="menu">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <h1>Descubra sua nova coleção</h1>
+        <p>[Texto de apoio sobre a coleção: moda acessível, com estilo para o seu dia a dia.]</p>
+        <a href="#produtos" class="btn">Ver coleção</a>
+      </div>
+    </section>
+
+    <section id="produtos">
+      <div class="container">
+        <h2>Nossos produtos</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="img-placeholder" role="img" aria-label="Espaço reservado para a imagem do produto 1">[Imagem do produto 1]</div>
+            <div class="card-body">
+              <h3>[Produto 1]</h3>
+              <p class="price">R$ [00,00]</p>
+              <button class="btn buy">Comprar</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="img-placeholder" role="img" aria-label="Espaço reservado para a imagem do produto 2">[Imagem do produto 2]</div>
+            <div class="card-body">
+              <h3>[Produto 2]</h3>
+              <p class="price">R$ [00,00]</p>
+              <button class="btn buy">Comprar</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="img-placeholder" role="img" aria-label="Espaço reservado para a imagem do produto 3">[Imagem do produto 3]</div>
+            <div class="card-body">
+              <h3>[Produto 3]</h3>
+              <p class="price">R$ [00,00]</p>
+              <button class="btn buy">Comprar</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="img-placeholder" role="img" aria-label="Espaço reservado para a imagem do produto 4">[Imagem do produto 4]</div>
+            <div class="card-body">
+              <h3>[Produto 4]</h3>
+              <p class="price">R$ [00,00]</p>
+              <button class="btn buy">Comprar</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials" id="depoimentos">
+      <div class="container">
+        <h2>O que nossas clientes dizem</h2>
+        <div class="grid">
+          <blockquote class="quote">
+            <p>"[Depoimento 1]"</p>
+            <strong>[Nome da cliente 1]</strong>
+          </blockquote>
+          <blockquote class="quote">
+            <p>"[Depoimento 2]"</p>
+            <strong>[Nome da cliente 2]</strong>
+          </blockquote>
+          <blockquote class="quote">
+            <p>"[Depoimento 3]"</p>
+            <strong>[Nome da cliente 3]</strong>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="container">
+      <p><strong>[NOME DA MARCA]</strong></p>
+      <p>E-mail: [e-mail de contato]</p>
+      <p>Telefone: [telefone de contato]</p>
+      <div class="social">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="TikTok">TikTok</a>
+        <a href="#" aria-label="Pinterest">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile: abre e fecha o menu e atualiza o atributo de acessibilidade
+    const toggle = document.getElementById("menuToggle");
+    const menu = document.getElementById("menu");
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", open);
+    });
+    // Fecha o menu ao clicar em um link
+    menu.querySelectorAll("a").forEach(link =>
+      link.addEventListener("click", () => {
+        menu.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      })
+    );
+
+    // Botões "Comprar": exibem o alerta pedido no exercício
+    document.querySelectorAll(".buy").forEach(btn =>
+      btn.addEventListener("click", () => alert("Produto adicionado ao carrinho!"))
+    );
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "codigo": "CAF5",
+    "nome": "Café 500 g",
+    "quantidade": 9,
+    "minimo": 10
+  },
+  {
+    "codigo": "ACU1",
+    "nome": "Açúcar 1 kg",
+    "quantidade": 8,
+    "minimo": 12
+  },
+  {
+    "codigo": "OLE9",
+    "nome": "Óleo 900 ml",
+    "quantidade": 11,
+    "minimo": 6
+  },
+  {
+    "codigo": "MAC5",
+    "nome": "Macarrão 500 g",
+    "quantidade": 18,
+    "minimo": 15
+  }
+]

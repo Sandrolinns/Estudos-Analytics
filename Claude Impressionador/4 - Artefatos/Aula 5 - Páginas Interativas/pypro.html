@@ -1,0 +1,647 @@
+<title>PyPro — Curso de Python</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+
+<style>
+/* ===================================================
+   DESIGN SYSTEM
+   Layout : full-width dark landing — hero + stats +
+            benefit trio + quote + cta + footer
+   Theme  : dark-first (azul escuro + laranja)
+   =================================================== */
+:root {
+  --bg       : #08112A;
+  --bg-alt   : #0E1E42;
+  --bg-card  : #0B1735;
+  --accent   : #F05A1A;
+  --accent-h : #FF6E30;
+  --fg       : #E0E9FA;
+  --fg-muted : #7A93BF;
+  --border   : #1A2E5A;
+  --font-d   : 'Syne', sans-serif;
+  --font-b   : 'DM Sans', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-b);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Layout helpers ─── */
+.wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-left : max(16px, env(safe-area-inset-left,  0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ─── Focus ─── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: rgba(8,17,42,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 18px;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-family: var(--font-d);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--fg);
+  letter-spacing: -.025em;
+}
+
+.logo-badge {
+  width: 34px;
+  height: 34px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+nav a {
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 500;
+  transition: color .2s;
+}
+nav a:hover { color: var(--fg); }
+
+.btn-nav {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 9px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background .2s, transform .15s !important;
+}
+.btn-nav:hover {
+  background: var(--accent-h) !important;
+  transform: translateY(-1px);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 96px 88px;
+  border-bottom: 1px solid var(--border);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -100px; right: -60px;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240,90,26,.14) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: .74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-family: var(--font-d);
+  font-size: clamp(2.8rem, 5vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  margin: 0 0 22px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--fg-muted);
+  max-width: 42ch;
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 15px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .01em;
+  box-shadow: 0 4px 22px rgba(240,90,26,.32);
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-primary:hover {
+  background: var(--accent-h);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(240,90,26,.42);
+}
+
+.hero-note {
+  display: block;
+  margin-top: 14px;
+  font-size: .8rem;
+  color: var(--fg-muted);
+}
+
+/* ─── Code panel ─── */
+.hero-code {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  font-size: .82rem;
+  line-height: 1.75;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.code-bar {
+  background: var(--bg-alt);
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dr { background: #ff5f57; }
+.dy { background: #febc2e; }
+.dg { background: #28c840; }
+.code-fname { margin-left: auto; font-size: .72rem; color: var(--fg-muted); font-family: var(--font-b); }
+.code-body { padding: 22px 26px; }
+.ck { color: #79AACC; }   /* keyword */
+.cf { color: #F5C97A; }   /* function */
+.cs { color: #89D185; }   /* string */
+.cn { color: #F2AB7C; }   /* number */
+.cc { color: #556a8a; }   /* comment */
+.ca { color: var(--accent-h); } /* accent */
+
+/* ═══════════════════════════════════════
+   STATS STRIP
+═══════════════════════════════════════ */
+.stats-band {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  padding-block: 32px;
+}
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  row-gap: 24px;
+}
+.stat { text-align: center; padding-inline: 20px; }
+.stat-n {
+  font-family: var(--font-d);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-l {
+  font-size: .8rem;
+  color: var(--fg-muted);
+  margin-top: 5px;
+}
+
+/* ═══════════════════════════════════════
+   BENEFITS
+═══════════════════════════════════════ */
+.benefits {
+  padding-block: 88px;
+  border-bottom: 1px solid var(--border);
+}
+.section-eye {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.section-h2 {
+  font-family: var(--font-d);
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  margin: 0 0 52px;
+  max-width: 26ch;
+  line-height: 1.12;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 34px 28px;
+  transition: border-color .25s, transform .25s;
+}
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-5px);
+}
+.card-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 20px;
+  line-height: 1;
+}
+.card h3 {
+  font-family: var(--font-d);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+.card p {
+  margin: 0;
+  font-size: .88rem;
+  color: var(--fg-muted);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════
+   TESTIMONIAL
+═══════════════════════════════════════ */
+.testimonial {
+  background: var(--bg-alt);
+  padding-block: 88px;
+  border-bottom: 1px solid var(--border);
+}
+.testi-inner {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+.qmark {
+  font-size: 4.5rem;
+  line-height: .9;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  display: block;
+  margin-bottom: 8px;
+  opacity: .65;
+}
+.testi-inner blockquote {
+  margin: 0 0 32px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.72;
+  color: var(--fg);
+  font-style: italic;
+}
+.author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #F5A623);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 600; font-size: .88rem; color: var(--fg); text-align: left; }
+.author-role { font-size: .78rem; color: var(--fg-muted); text-align: left; }
+
+/* ═══════════════════════════════════════
+   BOTTOM CTA
+═══════════════════════════════════════ */
+.cta-band {
+  padding-block: 96px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.cta-band::before {
+  content: '';
+  position: absolute;
+  bottom: -180px; left: 50%;
+  transform: translateX(-50%);
+  width: 640px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240,90,26,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-band h2 {
+  font-family: var(--font-d);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.cta-band p {
+  color: var(--fg-muted);
+  font-size: 1rem;
+  margin: 0 0 38px;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  padding-block: 34px;
+  background: var(--bg);
+}
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footer-copy { font-size: .8rem; color: var(--fg-muted); }
+.footer-links { display: flex; gap: 22px; }
+.footer-links a {
+  font-size: .8rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--fg); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 780px) {
+  .hero-grid       { grid-template-columns: 1fr; }
+  .hero-code       { display: none; }
+  .cards           { grid-template-columns: 1fr; }
+  nav              { display: none; flex-direction: column; }
+  nav.open {
+    display: flex;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 24px max(16px, env(safe-area-inset-left,0px));
+    gap: 20px;
+    z-index: 99;
+  }
+  .nav-toggle { display: block; }
+  .footer-row { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .hero, .benefits, .testimonial, .cta-band { padding-block: 60px; }
+}
+</style>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="wrapper">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">🐍</span>
+        PyPro
+      </a>
+      <nav id="main-nav">
+        <a href="#beneficios">Benefícios</a>
+        <a href="#depoimento">Depoimento</a>
+        <a href="#inscricao">Preços</a>
+        <a href="#inscricao" class="btn-nav">Inscrever-se</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="wrapper">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">Do zero ao mercado de trabalho</span>
+        <h1>Python que<br><em>abre portas</em></h1>
+        <p class="hero-sub">
+          Domine a linguagem mais versátil do mercado e entre de vez na área de tecnologia.
+          Projetos reais, comunidade ativa e mentoria ao vivo todo mês.
+        </p>
+        <a href="#inscricao" class="btn-primary">Quero me inscrever</a>
+        <span class="hero-note">Sem experiência prévia · Acesso vitalício · Certificado incluso</span>
+      </div>
+
+      <div class="hero-code" aria-hidden="true">
+        <div class="code-bar">
+          <span class="dot dr"></span>
+          <span class="dot dy"></span>
+          <span class="dot dg"></span>
+          <span class="code-fname">primeiro_projeto.py</span>
+        </div>
+        <div class="code-body">
+<div><span class="cc"># Você vai construir isso na Semana 3</span></div>
+<div>&nbsp;</div>
+<div><span class="ck">import</span> pandas <span class="ck">as</span> pd</div>
+<div><span class="ck">from</span> datetime <span class="ck">import</span> date</div>
+<div>&nbsp;</div>
+<div><span class="ck">def</span> <span class="cf">resumo_mensal</span>(df):</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;total = df[<span class="cs">'valor'</span>].<span class="cf">sum</span>()</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;media = df[<span class="cs">'valor'</span>].<span class="cf">mean</span>()</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">return</span> {</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">"total"</span>: <span class="cf">f</span><span class="cs">"R$ {total:,.2f}"</span>,</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cs">"media"</span>: <span class="cf">f</span><span class="cs">"R$ {media:,.2f}"</span>,</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;}</div>
+<div>&nbsp;</div>
+<div><span class="cc"># output → portfólio → emprego</span></div>
+<div><span class="cf">print</span>(<span class="cs">"</span><span class="ca">🚀 Pronto para o mercado!</span><span class="cs">"</span>)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ STATS STRIP ══════ -->
+<div class="stats-band">
+  <div class="wrapper">
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-n">+12.000</div>
+        <div class="stat-l">alunos formados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">80h+</div>
+        <div class="stat-l">de conteúdo em vídeo</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">4,9★</div>
+        <div class="stat-l">avaliação média</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n">97%</div>
+        <div class="stat-l">taxa de conclusão</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ BENEFITS ══════ -->
+<section class="benefits" id="beneficios">
+  <div class="wrapper">
+    <div class="section-eye">Por que escolher a PyPro</div>
+    <h2 class="section-h2">Tudo que você precisa para virar dev Python</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h3>Projetos Práticos Reais</h3>
+        <p>Construa um portfólio com 12 projetos do mercado — da automação de planilhas ao deploy de APIs REST em produção. Você aprende fazendo.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">📚</span>
+        <h3>Conteúdo Vitalício</h3>
+        <p>Mais de 80 horas em vídeo HD, material de apoio em PDF e exercícios revisados. Acesse quando quiser, no seu ritmo, para sempre.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏆</span>
+        <h3>Certificado Reconhecido</h3>
+        <p>Emita seu certificado ao concluir e adicione direto ao LinkedIn. Reconhecido por mais de 300 empresas parceiras em todo o Brasil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ TESTIMONIAL ══════ -->
+<section class="testimonial" id="depoimento">
+  <div class="wrapper">
+    <div class="testi-inner">
+      <span class="qmark">&ldquo;</span>
+      <blockquote>
+        Esse curso mudou minha vida profissional. Em 6 meses saí do zero e consegui meu primeiro emprego como desenvolvedora júnior — com salário três vezes maior do que eu ganhava antes.
+      </blockquote>
+      <div class="author">
+        <div class="avatar">AC</div>
+        <div>
+          <div class="author-name">Ana Carvalho</div>
+          <div class="author-role">Desenvolvedora Python Jr. · Nubank · São Paulo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CTA ══════ -->
+<section class="cta-band" id="inscricao">
+  <div class="wrapper">
+    <h2>Comece hoje.<br>Chegue longe.</h2>
+    <p>Vagas com desconto de lançamento — oferta por tempo limitado.</p>
+    <a href="#" class="btn-primary">Quero me inscrever agora</a>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="wrapper">
+    <div class="footer-row">
+      <span class="footer-copy">© 2025 PyPro Cursos. Todos os direitos reservados.</span>
+      <div class="footer-links">
+        <a href="#">Privacidade</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Suporte</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav    = document.getElementById('main-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.textContent = open ? '✕' : '☰';
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>

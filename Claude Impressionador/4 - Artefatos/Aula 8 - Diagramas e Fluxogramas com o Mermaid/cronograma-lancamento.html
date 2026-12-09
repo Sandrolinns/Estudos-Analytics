@@ -1,0 +1,130 @@
+<title>Cronograma de Lançamento</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna de leitura, diagrama em painel próprio com rolagem horizontal, premissas e código-fonte abaixo. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --fg: #1b2330;
+  --muted: #566274;
+  --line: #d6dce5;
+  --accent: #1c5fd1;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d;
+    --surface: #181f29;
+    --fg: #e6eaf0;
+    --muted: #98a4b5;
+    --line: #2b3543;
+    --accent: #6ea6ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d;
+  --surface: #181f29;
+  --fg: #e6eaf0;
+  --muted: #98a4b5;
+  --line: #2b3543;
+  --accent: #6ea6ff;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.55 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 960px; margin: 0 auto; display: grid; gap: 24px; }
+header { display: grid; gap: 8px; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0; }
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); line-height: 1.15; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 0; max-width: 65ch; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; overflow-x: auto; }
+.diagram pre.mermaid { margin: 0; background: transparent; }
+h2 { font-size: 1rem; margin: 0 0 8px; letter-spacing: 0.01em; }
+.notes ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; max-width: 65ch; }
+.notes li { color: var(--muted); }
+.notes strong { color: var(--fg); font-weight: 600; }
+details { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+pre.src { margin: 0; padding: 4px 16px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.6; color: var(--fg); }
+</style>
+
+<main class="wrap">
+  <header>
+    <p class="tag">Diagrama de Gantt · início em 06/01/2025</p>
+    <h1>Cronograma de Lançamento</h1>
+    <p class="lede">Quatro fases em sequência: pesquisa, design, desenvolvimento e lançamento. Frontend e Backend correm em paralelo, e o Marketing começa junto com o Deploy.</p>
+  </header>
+
+  <section class="diagram" aria-label="Diagrama de Gantt do lançamento de produto">
+<pre class="mermaid">
+gantt
+    title Projeto de Lançamento de Produto
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
+
+    section Pesquisa
+    Levantamento de requisitos :req, 2025-01-06, 7d
+    Análise competitiva        :comp, 2025-01-06, 5d
+
+    section Design
+    Wireframes                 :wire, after req comp, 10d
+    Validação com usuários     :val, after wire, 7d
+
+    section Desenvolvimento
+    Frontend                   :front, after val, 20d
+    Backend                    :back, after val, 20d
+    Testes                     :test, after front back, 10d
+
+    section Lançamento
+    Deploy                     :deploy, after test, 2d
+    Marketing                  :mkt, after test, 15d
+</pre>
+  </section>
+
+  <section class="notes">
+    <h2>Premissas do modelo</h2>
+    <ul>
+      <li><strong>Pesquisa:</strong> as duas atividades começam juntas em 06/01/2025, uma segunda-feira. Os wireframes só começam quando ambas terminam.</li>
+      <li><strong>Desenvolvimento:</strong> Frontend e Backend em paralelo após a validação. Os testes começam quando os dois terminam.</li>
+      <li><strong>Marketing:</strong> começa junto com o Deploy, logo após os testes, e dura 15 dias. Para uma campanha de pré-lançamento, basta mudar a dependência.</li>
+      <li><strong>Dias corridos:</strong> o Mermaid conta fins de semana por padrão. Para dias úteis, adicione <code>excludes weekends</code> abaixo de <code>axisFormat</code>.</li>
+    </ul>
+  </section>
+
+  <details>
+    <summary>Código Mermaid</summary>
+<pre class="src">gantt
+    title Projeto de Lançamento de Produto
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
+
+    section Pesquisa
+    Levantamento de requisitos :req, 2025-01-06, 7d
+    Análise competitiva        :comp, 2025-01-06, 5d
+
+    section Design
+    Wireframes                 :wire, after req comp, 10d
+    Validação com usuários     :val, after wire, 7d
+
+    section Desenvolvimento
+    Frontend                   :front, after val, 20d
+    Backend                    :back, after val, 20d
+    Testes                     :test, after front back, 10d
+
+    section Lançamento
+    Deploy                     :deploy, after test, 2d
+    Marketing                  :mkt, after test, 15d</pre>
+  </details>
+</main>

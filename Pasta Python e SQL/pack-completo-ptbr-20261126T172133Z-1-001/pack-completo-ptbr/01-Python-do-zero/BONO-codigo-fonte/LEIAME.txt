@@ -1,0 +1,20 @@
+BÔNUS — CÓDIGO-FONTE DO GUIA «PYTHON DO ZERO» — Edição em português do Brasil
+Loja do Estudante · tiendadelestudiante.com
+
+O que há nesta pasta
+  capitulo-01 ... capitulo-13   Os exemplos completos de cada capítulo (exemplo-*.py)
+                                e as soluções dos exercícios (exercicio-N-k.py).
+                                Os que têm vários arquivos vêm numa pasta própria.
+  capitulo-10/vendas.csv        Os dados que o exercício 10.1 usa.
+  meus_gastos/                  O projeto do capítulo 14 pronto:
+                                modelos.py, armazem.py, relatorios.py e app.py.
+
+Como usar
+  1. Primeiro digite você mesmo o código do guia: se aprende digitando.
+  2. Se algo não funcionar, abra o arquivo equivalente no Thonny e compare com o seu.
+  3. Para executar o «Meus Gastos», abra meus_gastos/app.py no Thonny e aperte F5.
+     O programa cria o gastos.json na mesma pasta.
+
+Todo o código foi testado com Python 3.11 e 3.14.
+
+Uso pessoal e em sala de aula. Proibida a revenda e a redistribuição.

@@ -1,0 +1,430 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Memória dos Bichos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  /* Layout: coluna única centrada; cabeçalho, controles, placar e uma grade de cartas quadradas em 4 colunas. */
+  :root {
+    --bg: #E8EEF1;
+    --fg: #17222B;
+    --muted: #53616D;
+    --surface: #FFFFFF;
+    --line: #C9D4DB;
+    --accent: #0E7C66;
+    --accent-fg: #FFFFFF;
+    --back: #24495A;
+    --back-ink: #3F6F84;
+    --scrim: rgba(232, 238, 241, 0.88);
+    --font-display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10161B;
+      --fg: #E6EDF2;
+      --muted: #9AA9B5;
+      --surface: #19222A;
+      --line: #2B3843;
+      --accent: #46D1B1;
+      --accent-fg: #0A1F1A;
+      --back: #2C5568;
+      --back-ink: #4F8399;
+      --scrim: rgba(16, 22, 27, 0.88);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10161B;
+    --fg: #E6EDF2;
+    --muted: #9AA9B5;
+    --surface: #19222A;
+    --line: #2B3843;
+    --accent: #46D1B1;
+    --accent-fg: #0A1F1A;
+    --back: #2C5568;
+    --back-ink: #4F8399;
+    --scrim: rgba(16, 22, 27, 0.88);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+    padding-block: 28px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+  .kicker {
+    margin: 0 0 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2rem, 8vw, 2.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .lede { margin: 8px 0 0; color: var(--muted); max-width: 46ch; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .seg { display: inline-flex; border: 1.5px solid var(--fg); border-radius: 999px; overflow: hidden; max-width: 100%; }
+  .seg button {
+    font: inherit; font-size: 0.875rem; font-weight: 700;
+    border: 0; background: transparent; color: var(--fg);
+    padding: 9px 14px; cursor: pointer; min-width: 0;
+  }
+  .seg button + button { border-left: 1.5px solid var(--fg); }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .btn {
+    font: inherit; font-size: 0.875rem; font-weight: 700;
+    border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--accent); color: var(--accent-fg);
+    padding: 10px 18px;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 10px 9px;
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+  }
+  .stat .lbl { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .stat strong { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+  .board { position: relative; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+  .card {
+    position: relative;
+    aspect-ratio: 1;
+    padding: 0; border: 0; background: none;
+    perspective: 700px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 14px;
+  }
+  .inner {
+    position: absolute; inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(.3, .7, .3, 1);
+  }
+  .card.flipped .inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.16);
+  }
+  .face svg { display: block; width: 78%; height: 78%; }
+  .back { background: var(--back); color: var(--back-ink); }
+  .back svg { width: 44%; height: 44%; }
+  .front { background: var(--c); transform: rotateY(180deg); }
+  .card.matched .front { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .card.matched .inner { animation: pop 0.45s ease-out; }
+  @keyframes pop {
+    50% { transform: rotateY(180deg) scale(1.08); }
+  }
+
+  .msg { margin: 0; min-height: 1.45em; text-align: center; color: var(--muted); font-size: 0.9375rem; }
+
+  .overlay {
+    position: absolute; inset: -6px;
+    display: grid; place-items: center;
+    background: var(--scrim);
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 22px 20px;
+    text-align: center;
+    max-width: 320px; width: 100%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    display: flex; flex-direction: column; gap: 6px; align-items: center;
+  }
+  .panel h2 { margin: 0; font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; text-wrap: balance; }
+  .panel p { margin: 0; color: var(--muted); }
+  .panel .record { color: var(--accent); font-weight: 700; }
+  .panel .btn { margin-top: 12px; }
+
+  @media (max-width: 380px) {
+    .stat strong { font-size: 1.125rem; }
+    .grid { gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .inner { transition: none; }
+    .card.matched .inner { animation: none; }
+  }
+</style>
+
+<main class="wrap">
+  <header>
+    <p class="kicker">Jogo da memória</p>
+    <h1>Memória dos Bichos</h1>
+    <p class="lede">Vire duas cartas por vez e encontre os pares de animais. Menos jogadas, melhor.</p>
+  </header>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Nível">
+      <button type="button" id="n6" aria-pressed="false">Fácil · 6 pares</button>
+      <button type="button" id="n8" aria-pressed="true">Normal · 8 pares</button>
+    </div>
+    <button type="button" id="reiniciar" class="btn">Reiniciar</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="lbl">Jogadas</span><strong id="sJog">0</strong></div>
+    <div class="stat"><span class="lbl">Tempo</span><strong id="sTempo">0:00</strong></div>
+    <div class="stat"><span class="lbl">Pares</span><strong id="sPares">0/8</strong></div>
+    <div class="stat"><span class="lbl">Recorde</span><strong id="sRec">–</strong></div>
+  </div>
+
+  <div class="board">
+    <div class="grid" id="grid" role="group" aria-label="Cartas do jogo"></div>
+    <div class="overlay" id="fim" hidden>
+      <div class="panel" role="status">
+        <h2>Todos os pares!</h2>
+        <p id="fimTexto"></p>
+        <p class="record" id="fimRecorde"></p>
+        <button type="button" class="btn" id="denovo">Jogar de novo</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="msg" id="msg" aria-live="polite"></p>
+</main>
+
+<script>
+(function () {
+  var I = '#2A2733';
+
+  /* Ícones: cada animal é um SVG 100x100 desenhado sobre a cor de fundo da carta. */
+  var ANIMAIS = [
+    { id: 'gato', nome: 'Gato', cor: '#FFD27A', svg:
+      '<path d="M22 44 L24 14 L46 30Z" fill="#E8832B"/><path d="M78 44 L76 14 L54 30Z" fill="#E8832B"/>' +
+      '<path d="M28 38 L29 21 L41 31Z" fill="#F7A8B8"/><path d="M72 38 L71 21 L59 31Z" fill="#F7A8B8"/>' +
+      '<circle cx="50" cy="58" r="30" fill="#F2994A"/>' +
+      '<path d="M50 30 V38 M42 32 V38 M58 32 V38" stroke="#C96A1E" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="50" cy="69" rx="14" ry="10" fill="#FFE2BF"/>' +
+      '<circle cx="38" cy="54" r="4.5" fill="' + I + '"/><circle cx="62" cy="54" r="4.5" fill="' + I + '"/>' +
+      '<path d="M46 62 H54 L50 67Z" fill="#E4608A"/>' +
+      '<path d="M50 67 V71 M50 71 Q45 75 41 72 M50 71 Q55 75 59 72" stroke="' + I + '" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+      '<path d="M18 60 H33 M19 68 L33 65 M82 60 H67 M81 68 L67 65" stroke="' + I + '" stroke-width="1.8" stroke-linecap="round" fill="none"/>' },
+    { id: 'cachorro', nome: 'Cachorro', cor: '#A9D0F5', svg:
+      '<ellipse cx="24" cy="46" rx="11" ry="22" fill="#7A4B2A" transform="rotate(12 24 46)"/>' +
+      '<ellipse cx="76" cy="46" rx="11" ry="22" fill="#7A4B2A" transform="rotate(-12 76 46)"/>' +
+      '<ellipse cx="50" cy="52" rx="28" ry="30" fill="#C98F58"/>' +
+      '<ellipse cx="50" cy="66" rx="16" ry="13" fill="#F3DDBF"/>' +
+      '<circle cx="38" cy="45" r="4.5" fill="' + I + '"/><circle cx="62" cy="45" r="4.5" fill="' + I + '"/>' +
+      '<circle cx="39.5" cy="43.5" r="1.4" fill="#fff"/><circle cx="63.5" cy="43.5" r="1.4" fill="#fff"/>' +
+      '<ellipse cx="50" cy="60" rx="6" ry="4.5" fill="' + I + '"/>' +
+      '<path d="M46 73 Q50 85 54 73Z" fill="#E4608A"/>' +
+      '<path d="M50 64 V70 M50 70 Q44 76 39 72 M50 70 Q56 76 61 72" stroke="' + I + '" stroke-width="2" stroke-linecap="round" fill="none"/>' },
+    { id: 'raposa', nome: 'Raposa', cor: '#FFB38F', svg:
+      '<path d="M50 88 L12 46 L16 12 L38 30 Q50 26 62 30 L84 12 L88 46Z" fill="#E8692B"/>' +
+      '<path d="M20 22 L21 34 L30 30Z" fill="#3A2A2A"/><path d="M80 22 L79 34 L70 30Z" fill="#3A2A2A"/>' +
+      '<path d="M50 88 L22 56 Q36 66 50 62 Q64 66 78 56Z" fill="#FFF4E6"/>' +
+      '<ellipse cx="36" cy="48" rx="4" ry="4.5" fill="' + I + '"/><ellipse cx="64" cy="48" rx="4" ry="4.5" fill="' + I + '"/>' +
+      '<circle cx="50" cy="84" r="4" fill="' + I + '"/>' },
+    { id: 'panda', nome: 'Panda', cor: '#BFE5C8', svg:
+      '<circle cx="22" cy="24" r="12" fill="' + I + '"/><circle cx="78" cy="24" r="12" fill="' + I + '"/>' +
+      '<ellipse cx="50" cy="54" rx="34" ry="32" fill="#FFFFFF" stroke="' + I + '" stroke-width="2"/>' +
+      '<ellipse cx="36" cy="50" rx="9" ry="12" transform="rotate(20 36 50)" fill="' + I + '"/>' +
+      '<ellipse cx="64" cy="50" rx="9" ry="12" transform="rotate(-20 64 50)" fill="' + I + '"/>' +
+      '<circle cx="37" cy="49" r="3.5" fill="#fff"/><circle cx="63" cy="49" r="3.5" fill="#fff"/>' +
+      '<ellipse cx="50" cy="64" rx="6" ry="4.5" fill="' + I + '"/>' +
+      '<path d="M50 68 Q50 74 44 74 M50 68 Q50 74 56 74" stroke="' + I + '" stroke-width="2" stroke-linecap="round" fill="none"/>' },
+    { id: 'sapo', nome: 'Sapo', cor: '#F3B6D3', svg:
+      '<ellipse cx="50" cy="62" rx="36" ry="28" fill="#4FA64F"/>' +
+      '<circle cx="30" cy="36" r="14" fill="#4FA64F"/><circle cx="70" cy="36" r="14" fill="#4FA64F"/>' +
+      '<circle cx="30" cy="36" r="9" fill="#FFFFFF"/><circle cx="70" cy="36" r="9" fill="#FFFFFF"/>' +
+      '<circle cx="31" cy="37" r="4.5" fill="' + I + '"/><circle cx="71" cy="37" r="4.5" fill="' + I + '"/>' +
+      '<circle cx="45" cy="56" r="1.8" fill="' + I + '"/><circle cx="55" cy="56" r="1.8" fill="' + I + '"/>' +
+      '<path d="M24 66 Q50 88 76 66" stroke="' + I + '" stroke-width="3" stroke-linecap="round" fill="none"/>' },
+    { id: 'coruja', nome: 'Coruja', cor: '#CBBDF2', svg:
+      '<path d="M22 40 L18 14 L42 28Z" fill="#7A5230"/><path d="M78 40 L82 14 L58 28Z" fill="#7A5230"/>' +
+      '<ellipse cx="50" cy="58" rx="32" ry="34" fill="#9C6B3F"/>' +
+      '<ellipse cx="50" cy="72" rx="20" ry="18" fill="#E9CFA0"/>' +
+      '<path d="M40 70 Q44 74 48 70 M52 70 Q56 74 60 70 M46 80 Q50 84 54 80" stroke="#9C6B3F" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="36" cy="48" r="13" fill="#F3E3C3"/><circle cx="64" cy="48" r="13" fill="#F3E3C3"/>' +
+      '<circle cx="36" cy="48" r="8" fill="#FFC83D"/><circle cx="64" cy="48" r="8" fill="#FFC83D"/>' +
+      '<circle cx="36" cy="48" r="4" fill="' + I + '"/><circle cx="64" cy="48" r="4" fill="' + I + '"/>' +
+      '<path d="M44 56 L56 56 L50 68Z" fill="#E8832B"/>' },
+    { id: 'coelho', nome: 'Coelho', cor: '#9ADFD6', svg:
+      '<ellipse cx="35" cy="26" rx="9" ry="22" transform="rotate(-8 35 26)" fill="#F7F4FA" stroke="' + I + '" stroke-width="2"/>' +
+      '<ellipse cx="65" cy="26" rx="9" ry="22" transform="rotate(8 65 26)" fill="#F7F4FA" stroke="' + I + '" stroke-width="2"/>' +
+      '<ellipse cx="35" cy="27" rx="4.5" ry="15" transform="rotate(-8 35 27)" fill="#F4A3B5"/>' +
+      '<ellipse cx="65" cy="27" rx="4.5" ry="15" transform="rotate(8 65 27)" fill="#F4A3B5"/>' +
+      '<circle cx="50" cy="64" r="28" fill="#F7F4FA" stroke="' + I + '" stroke-width="2"/>' +
+      '<circle cx="30" cy="70" r="4" fill="#F7C6D2"/><circle cx="70" cy="70" r="4" fill="#F7C6D2"/>' +
+      '<circle cx="39" cy="60" r="4" fill="' + I + '"/><circle cx="61" cy="60" r="4" fill="' + I + '"/>' +
+      '<path d="M46 68 H54 L50 73Z" fill="#E4608A"/>' +
+      '<path d="M50 73 Q46 78 42 75 M50 73 Q54 78 58 75" stroke="' + I + '" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+      '<rect x="47" y="76" width="6" height="7" rx="1" fill="#fff" stroke="' + I + '" stroke-width="1.5"/>' },
+    { id: 'pinguim', nome: 'Pinguim', cor: '#DCE57F', svg:
+      '<ellipse cx="20" cy="62" rx="6" ry="16" transform="rotate(15 20 62)" fill="#26334A"/>' +
+      '<ellipse cx="80" cy="62" rx="6" ry="16" transform="rotate(-15 80 62)" fill="#26334A"/>' +
+      '<ellipse cx="38" cy="92" rx="10" ry="4" fill="#F29A2E"/><ellipse cx="62" cy="92" rx="10" ry="4" fill="#F29A2E"/>' +
+      '<ellipse cx="50" cy="56" rx="30" ry="36" fill="#26334A"/>' +
+      '<ellipse cx="50" cy="64" rx="19" ry="26" fill="#FFFFFF"/>' +
+      '<path d="M32 44 Q38 32 50 40 Q62 32 68 44 Q60 56 50 52 Q40 56 32 44Z" fill="#FFFFFF"/>' +
+      '<circle cx="41" cy="44" r="3.5" fill="#26334A"/><circle cx="59" cy="44" r="3.5" fill="#26334A"/>' +
+      '<path d="M44 50 L56 50 L50 60Z" fill="#F29A2E"/>' }
+  ];
+
+  var PATA =
+    '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor">' +
+    '<ellipse cx="50" cy="64" rx="18" ry="15"/>' +
+    '<ellipse cx="26" cy="44" rx="7" ry="10" transform="rotate(-20 26 44)"/>' +
+    '<ellipse cx="42" cy="30" rx="7" ry="10"/><ellipse cx="58" cy="30" rx="7" ry="10"/>' +
+    '<ellipse cx="74" cy="44" rx="7" ry="10" transform="rotate(20 74 44)"/></g></svg>';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $('grid'), msg = $('msg'), fim = $('fim');
+
+  var pares = 8, cartas = [], abertas = [], achados = 0, jogadas = 0;
+  var inicio = 0, relogio = null, trava = false;
+
+  function embaralhar(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fmt(s) { return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+  function segundos() { return inicio ? Math.floor((Date.now() - inicio) / 1000) : 0; }
+
+  function lerRecorde() {
+    try { var r = JSON.parse(localStorage.getItem('memoria-bichos-' + pares)); return r && r.j ? r : null; }
+    catch (e) { return null; }
+  }
+  function gravarRecorde(r) {
+    try { localStorage.setItem('memoria-bichos-' + pares, JSON.stringify(r)); } catch (e) {}
+  }
+
+  function placar() {
+    $('sJog').textContent = jogadas;
+    $('sTempo').textContent = fmt(segundos());
+    $('sPares').textContent = achados + '/' + pares;
+    var r = lerRecorde();
+    $('sRec').textContent = r ? r.j : '–';
+  }
+
+  function atualizar(i) {
+    var c = cartas[i], el = grid.children[i];
+    el.classList.toggle('flipped', c.virada || c.achada);
+    el.classList.toggle('matched', c.achada);
+    el.setAttribute('aria-label',
+      c.achada ? c.nome + ', par encontrado' :
+      c.virada ? c.nome :
+      'Carta ' + (i + 1) + ', virada para baixo');
+    el.setAttribute('aria-disabled', c.achada ? 'true' : 'false');
+  }
+
+  function novoJogo(n) {
+    if (n) pares = n;
+    clearInterval(relogio); relogio = null;
+    inicio = 0; jogadas = 0; achados = 0; abertas = []; trava = false;
+    fim.hidden = true; msg.textContent = '';
+    $('n6').setAttribute('aria-pressed', String(pares === 6));
+    $('n8').setAttribute('aria-pressed', String(pares === 8));
+
+    var escolhidos = embaralhar(ANIMAIS.slice()).slice(0, pares);
+    cartas = embaralhar(escolhidos.concat(escolhidos)).map(function (a) {
+      return { id: a.id, nome: a.nome, cor: a.cor, svg: a.svg, virada: false, achada: false };
+    });
+
+    grid.innerHTML = cartas.map(function (c, i) {
+      return '<button type="button" class="card" data-i="' + i + '" aria-label="Carta ' + (i + 1) + ', virada para baixo">' +
+        '<span class="inner">' +
+        '<span class="face back">' + PATA + '</span>' +
+        '<span class="face front" style="--c:' + c.cor + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + c.svg + '</svg></span>' +
+        '</span></button>';
+    }).join('');
+    placar();
+  }
+
+  function iniciarRelogio() {
+    inicio = Date.now();
+    relogio = setInterval(function () { $('sTempo').textContent = fmt(segundos()); }, 250);
+  }
+
+  function vitoria() {
+    clearInterval(relogio); relogio = null;
+    var t = segundos();
+    var antigo = lerRecorde();
+    var novo = !antigo || jogadas < antigo.j || (jogadas === antigo.j && t < antigo.t);
+    if (novo) gravarRecorde({ j: jogadas, t: t });
+    $('fimTexto').textContent = jogadas + ' jogadas em ' + fmt(t) + '.';
+    $('fimRecorde').textContent = novo ? 'Novo recorde neste nível!' : 'Recorde: ' + antigo.j + ' jogadas em ' + fmt(antigo.t) + '.';
+    placar();
+    setTimeout(function () { fim.hidden = false; $('denovo').focus(); }, 650);
+  }
+
+  function virar(i) {
+    var c = cartas[i];
+    if (trava || !c || c.virada || c.achada) return;
+    if (!inicio) iniciarRelogio();
+    c.virada = true; atualizar(i);
+    abertas.push(i);
+    if (abertas.length < 2) return;
+
+    jogadas++;
+    var a = abertas[0], b = abertas[1];
+    if (cartas[a].id === cartas[b].id) {
+      cartas[a].achada = cartas[b].achada = true;
+      achados++; abertas = [];
+      atualizar(a); atualizar(b);
+      msg.textContent = 'Par encontrado: ' + cartas[a].nome + '.';
+      placar();
+      if (achados === pares) vitoria();
+    } else {
+      trava = true;
+      msg.textContent = cartas[a].nome + ' e ' + cartas[b].nome + ' não combinam.';
+      placar();
+      setTimeout(function () {
+        cartas[a].virada = cartas[b].virada = false;
+        abertas = []; trava = false;
+        atualizar(a); atualizar(b);
+      }, 900);
+    }
+  }
+
+  grid.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('.card') : null;
+    if (el) virar(Number(el.getAttribute('data-i')));
+  });
+  $('n6').addEventListener('click', function () { novoJogo(6); });
+  $('n8').addEventListener('click', function () { novoJogo(8); });
+  $('reiniciar').addEventListener('click', function () { novoJogo(); });
+  $('denovo').addEventListener('click', function () { novoJogo(); });
+
+  novoJogo(8);
+})();
+</script>
+
+</body></html>

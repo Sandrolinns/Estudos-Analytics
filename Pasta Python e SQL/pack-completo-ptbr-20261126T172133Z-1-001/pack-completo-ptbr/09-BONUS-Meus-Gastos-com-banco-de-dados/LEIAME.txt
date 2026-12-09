@@ -1,0 +1,22 @@
+MEUS GASTOS COM BANCO DE DADOS — código completo
+Loja do Estudante · tiendadelestudiante.com · Bônus exclusivo do Pack Python + SQL
+
+O que tem aqui
+  meus_gastos_sqlite/
+    modelos.py      a classe Gasto e as categorias
+    armazem.py      salva e consulta os gastos em gastos.db (SQLite)
+    relatorios.py   resumo mensal com SQL
+    app.py          o menu (é este que você executa)
+    migrar.py       passa os gastos de gastos.json para gastos.db, uma única vez
+
+Como usar
+  1. Abra a pasta meus_gastos_sqlite no Thonny (ou no VS Code).
+  2. Execute app.py. Na primeira vez ele cria o arquivo gastos.db na mesma pasta.
+  3. Já tem gastos do capítulo 14? Copie o seu gastos.json para esta pasta e
+     execute migrar.py antes de abrir o app.py.
+
+Não precisa instalar nada: o módulo sqlite3 já vem com o Python.
+Backup: copie o arquivo gastos.db com o programa fechado.
+
+Edição em português do Brasil · © Loja do Estudante · Licença de uso pessoal e
+em sala de aula. Proibida a revenda e a redistribuição do arquivo.

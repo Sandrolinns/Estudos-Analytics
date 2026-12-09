@@ -1,0 +1,13 @@
+SQL: RESUMO + 40 FLASHCARDS — Loja do Estudante (bônus do pack completo Python + SQL) — Edição em português do Brasil
+
+Conteúdo:
+  sql-resumo-40-flashcards.pdf              Resumo (2 páginas) e 40 flashcards para imprimir (10 páginas).
+  sql-resumo-40-flashcards-compatible.pdf   Versão para leitores de PDF de celular.
+
+Como imprimir os cartões: frente e verso, virando pela borda longa. Depois corte na linha pontilhada.
+A página 2 explica como estudar com eles. Os cartões com resultado foram executados no SQLite,
+com o banco CerradoTech do caderno de prática.
+
+Edição em português do Brasil · © Loja do Estudante · Licença de uso pessoal e
+em sala de aula. Proibida a revenda e a redistribuição do arquivo.
+tiendadelestudiante.com

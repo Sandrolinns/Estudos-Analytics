@@ -1,0 +1,14 @@
+{
+  "mes": "2026-03",
+  "pasta_vendas": "exemplo/vendas",
+  "pasta_notas": "exemplo/notas-fiscais",
+  "saidas": "saidas/fechamento",
+  "libreoffice": "soffice",
+  "email": {
+    "enviar": false,
+    "de": "voce@gmail.com",
+    "para": ["gerencia@suaempresa.com.br", "contadora@suaempresa.com.br"],
+    "assunto": "Fechamento do mês {mes}",
+    "corpo": "Olá,\n\nSegue anexo o relatório de fechamento de {mes}.\n\nAbraço"
+  }
+}

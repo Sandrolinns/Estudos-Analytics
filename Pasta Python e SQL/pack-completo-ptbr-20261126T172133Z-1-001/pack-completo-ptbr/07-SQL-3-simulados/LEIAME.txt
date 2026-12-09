@@ -1,0 +1,13 @@
+SQL: 3 SIMULADOS DE PROVA — Loja do Estudante — Edição em português do Brasil
+
+Conteúdo:
+  sql-3-simulados.pdf              Os 3 simulados (31 páginas) com soluções e grades de correção.
+  sql-3-simulados-compatible.pdf   Versão para leitores de PDF de celular que não abrem a original.
+  cerradotech.sql / cerradotech.db  O mesmo banco do caderno de prática.
+
+Como usar: imprima o esquema (página 5), resolva cada simulado em 2 horas sem computador,
+corrija com a grade e só depois execute suas consultas no sqlite.org/fiddle.
+
+Edição em português do Brasil · © Loja do Estudante · Licença de uso pessoal e
+em sala de aula. Proibida a revenda e a redistribuição do arquivo.
+tiendadelestudiante.com

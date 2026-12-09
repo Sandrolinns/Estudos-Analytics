@@ -1,0 +1,37 @@
+{
+  "data": "2026-10-02",
+  "vencidos": 2,
+  "total_vencido": 800.9,
+  "boletos": [
+    {
+      "fornecedor": "Moinho Paulista",
+      "vence": "2026-09-19",
+      "valor": 738.5,
+      "situacao": "vencido há 13 dias"
+    },
+    {
+      "fornecedor": "Gráfica do Bairro",
+      "vence": "2026-09-30",
+      "valor": 62.4,
+      "situacao": "vencido há 2 dias"
+    },
+    {
+      "fornecedor": "Embalagens Tietê",
+      "vence": "2026-10-05",
+      "valor": 167.2,
+      "situacao": "vence em 3 dias"
+    },
+    {
+      "fornecedor": "Laticínios Serra",
+      "vence": "2026-10-15",
+      "valor": 369.2,
+      "situacao": "em dia"
+    },
+    {
+      "fornecedor": "Distribuidora Norte",
+      "vence": "2026-10-31",
+      "valor": 920.0,
+      "situacao": "em dia"
+    }
+  ]
+}

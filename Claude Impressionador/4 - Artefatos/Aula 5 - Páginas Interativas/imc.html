@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de IMC</title>
+<style>
+  :root {
+    --bg: #eef3f1;
+    --card: #ffffff;
+    --text: #2f3e3a;
+    --muted: #6f807b;
+    --accent: #6aa797;
+    --accent-dark: #528a7b;
+    --border: #d5e0dc;
+    --azul: #7fb2d9;
+    --verde: #7bc29a;
+    --amarelo: #e6c36a;
+    --vermelho: #e48b84;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 20px;
+  }
+  .card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: 0 10px 30px rgba(60, 90, 80, 0.12);
+  }
+  h1 {
+    margin: 0 0 24px;
+    font-size: 1.6rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    color: var(--text);
+    background: #f8fbfa;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  input:focus { border-color: var(--accent); }
+  button {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  button:hover, button:focus-visible { background: var(--accent-dark); }
+  #resultado {
+    margin-top: 24px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 16px;
+    background: #f3f7f6;
+    display: none;
+  }
+  #resultado.mostrar { display: block; }
+  #valor { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+  #classe { margin-top: 8px; font-size: 1.3rem; font-weight: 600; }
+  #resultado.erro #classe { color: var(--vermelho); }
+  .faixas {
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  .faixas li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+  .faixas i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <h1>Calculadora de IMC</h1>
+
+    <div id="form">
+      <label for="peso">Peso (kg)</label>
+      <input id="peso" type="text" inputmode="decimal" placeholder="Ex.: 70,5" autocomplete="off">
+
+      <label for="altura">Altura (cm)</label>
+      <input id="altura" type="text" inputmode="decimal" placeholder="Ex.: 170" autocomplete="off">
+
+      <button type="button" id="calcular">Calcular</button>
+    </div>
+
+    <section id="resultado" aria-live="polite">
+      <div id="valor"></div>
+      <div id="classe"></div>
+    </section>
+
+    <ul class="faixas">
+      <li><i style="background:var(--azul)"></i> Abaixo do peso: menor que 18,5</li>
+      <li><i style="background:var(--verde)"></i> Normal: 18,5 a 24,9</li>
+      <li><i style="background:var(--amarelo)"></i> Sobrepeso: 25,0 a 29,9</li>
+      <li><i style="background:var(--vermelho)"></i> Obesidade: 30,0 ou mais (I: 30–34,9 · II: 35–39,9 · III: 40+)</li>
+    </ul>
+  </main>
+
+<script>
+  const form = document.getElementById('form');
+  const resultado = document.getElementById('resultado');
+  const valorEl = document.getElementById('valor');
+  const classeEl = document.getElementById('classe');
+
+  function lerNumero(texto) {
+    return parseFloat(String(texto).trim().replace(',', '.'));
+  }
+
+  function classificar(imc) {
+    if (imc < 18.5) return { texto: 'Abaixo do peso', cor: 'var(--azul)' };
+    if (imc < 25)   return { texto: 'Normal',         cor: 'var(--verde)' };
+    if (imc < 30)   return { texto: 'Sobrepeso',      cor: 'var(--amarelo)' };
+    if (imc < 35)   return { texto: 'Obesidade grau I',   cor: 'var(--vermelho)' };
+    if (imc < 40)   return { texto: 'Obesidade grau II',  cor: 'var(--vermelho)' };
+    return               { texto: 'Obesidade grau III', cor: 'var(--vermelho)' };
+  }
+
+  function calcular() {
+    const peso = lerNumero(document.getElementById('peso').value);
+    const alturaCm = lerNumero(document.getElementById('altura').value);
+
+    resultado.classList.add('mostrar');
+    resultado.classList.remove('erro');
+
+    if (!isFinite(peso) || !isFinite(alturaCm) || peso <= 0 || alturaCm <= 0) {
+      valorEl.textContent = '';
+      classeEl.textContent = 'Preencha peso e altura com valores válidos.';
+      resultado.classList.add('erro');
+      return;
+    }
+    if (peso > 500 || alturaCm < 50 || alturaCm > 250) {
+      valorEl.textContent = '';
+      classeEl.textContent = 'Valores fora do intervalo esperado. Confira os dados.';
+      resultado.classList.add('erro');
+      return;
+    }
+
+    const alturaM = alturaCm / 100;
+    const imc = peso / (alturaM * alturaM);
+    const c = classificar(imc);
+
+    valorEl.textContent = imc.toFixed(1).replace('.', ',');
+    classeEl.textContent = c.texto;
+    classeEl.style.color = c.cor;
+    resultado.style.borderLeft = '8px solid ' + c.cor;
+  }
+
+  document.getElementById('calcular').addEventListener('click', calcular);
+  document.getElementById('form').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') calcular();
+  });
+</script>
+</body>
+</html>

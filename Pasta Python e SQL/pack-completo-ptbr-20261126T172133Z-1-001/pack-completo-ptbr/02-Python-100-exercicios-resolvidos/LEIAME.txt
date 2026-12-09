@@ -1,0 +1,22 @@
+PYTHON: 100 EXERCÍCIOS RESOLVIDOS — Loja do Estudante — Edição em português do Brasil
+
+Conteúdo:
+  python-100-exercicios-resolvidos.pdf              O caderno (PDF A4): 10 blocos, 100 exercícios
+                                                    resolvidos, resumo, 15 erros comuns e simulado
+                                                    de entrevista.
+  python-100-exercicios-resolvidos-compatible.pdf   O mesmo caderno para leitores de celular que
+                                                    não abrem o original.
+  solucoes/                                         As 100 soluções (ex001.py … ex100.py), idênticas
+                                                    às do caderno; os arquivos .in com o que se
+                                                    digita nos exercícios com input(); e os arquivos
+                                                    de dados que os exercícios do bloco 10 criam
+                                                    ao rodar (CSV, JSON e TXT).
+
+Como usar: tente cada exercício antes de abrir a solução. Para conferir a sua saída, rode a
+solução na pasta solucoes/ (no Thonny ou no terminal: py ex023.py) e digite os mesmos dados
+do enunciado; o arquivo exNNN.in tem exatamente esses dados, um por linha. Os exercícios do
+bloco 10 criam os seus próprios arquivos de teste: se você apagar os CSV e JSON, eles são
+gerados de novo na próxima execução.
+
+Licença: uso pessoal e em sala de aula permitido. Proibida a revenda e a redistribuição.
+tiendadelestudiante.com
